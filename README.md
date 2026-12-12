@@ -3,6 +3,10 @@
 발로란트 관전(리플레이 / 옵저버) 화면을 보고 **지금 가장 볼 만한 선수로 관전 키를 자동으로 누르는** 프로그램.
 게임 메모리는 건드리지 않음 — 화면 캡처 + 화면 인식 + 키 입력만 사용.
 
+## ⬇️ 내려받기
+**[최신 버전 내려받기 (Releases)](https://github.com/hamossi0313-art/valorant-observer/releases/latest)** →
+`ValorantObserver-v*.zip` 받기 → 압축 풀고 `ValorantObserver.exe` 실행.
+
 ## 쓰는 법 (앱)
 1. `ValorantObserver.exe` 실행 → 관리자 권한 '예'
    ('Windows의 PC 보호'가 뜨면 **추가 정보 → 실행**)
