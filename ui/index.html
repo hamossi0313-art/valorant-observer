@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관전 감독</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 제목 줄 (끌어서 창 이동) -->
+  <header class="titlebar pywebview-drag-region">
+    <div class="brand">
+      <span class="onair" aria-hidden="true"></span>
+      <span class="brand-name">관전 감독</span>
+    </div>
+    <span id="statePill" class="pill">대기</span>
+    <div class="win-btns">
+      <button class="icon-btn" id="themeBtn" title="밝게/어둡게">◐</button>
+      <button class="icon-btn" id="minBtn" title="최소화">–</button>
+      <button class="icon-btn close" id="closeBtn" title="닫기">✕</button>
+    </div>
+  </header>
+
+  <main class="scroll">
+
+    <!-- 시작 버튼 -->
+    <section class="card hero rise">
+      <button id="startBtn" class="start-btn">
+        <span class="start-label">관전 시작</span>
+        <span class="start-sub">점검부터 키 맞추기까지 자동으로</span>
+      </button>
+      <p id="message" class="message">시작 버튼을 누르면 나머지는 알아서 할게요.</p>
+    </section>
+
+    <!-- 시작 점검 -->
+    <section class="card rise" id="checksCard">
+      <div class="card-head">
+        <h2>시작 점검</h2>
+        <button class="link-btn" id="checksToggle">접기</button>
+      </div>
+      <ol id="checks" class="checks"></ol>
+    </section>
+
+    <!-- 지금 보는 선수 -->
+    <section class="card rise live-only" id="nowCard">
+      <div class="card-head">
+        <h2>지금 비추는 선수</h2>
+        <span id="roundInfo" class="muted num"></span>
+      </div>
+      <div class="now">
+        <div id="nowKey" class="now-key">–</div>
+        <div class="now-text">
+          <div id="nowName" class="now-name">아직 없음</div>
+          <div id="nowTags" class="tags"></div>
+        </div>
+      </div>
+      <!-- 10명 현황 (작게) -->
+      <div class="roster">
+        <div class="team" id="team0"></div>
+        <span id="aliveInfo" class="alive num"></span>
+        <div class="team" id="team1"></div>
+      </div>
+
+      <div class="controls">
+        <button class="ctl" id="autoBtn" data-on="1"><b>자동</b><kbd>F8</kbd></button>
+        <button class="ctl" id="freecamBtn"><b>프리캠</b><kbd>F6</kbd></button>
+        <button class="ctl" id="calBtn"><b>다시 맞추기</b><kbd>F7</kbd></button>
+      </div>
+    </section>
+
+    <!-- 상황 중계 -->
+    <section class="card rise feed-card live-only">
+      <div class="card-head">
+        <h2>상황 중계</h2>
+        <button class="link-btn" id="feedMore">자세히</button>
+      </div>
+      <ul id="feed" class="feed simple"><li class="feed-empty">관전을 시작하면 여기에 상황이 한 줄씩 올라와요.</li></ul>
+    </section>
+
+    <!-- 설정 -->
+    <details class="card rise settings">
+      <summary class="card-head"><h2>설정</h2><span class="chev" aria-hidden="true">›</span></summary>
+      <div class="setting">
+        <div>
+          <div class="setting-name">프리캠 키</div>
+          <div class="setting-desc">발로란트 키 설정의 프리캠 키를 눌러 등록하세요</div>
+        </div>
+        <button class="key-btn" id="freecamKeyBtn">등록 안 함</button>
+      </div>
+      <label class="setting">
+        <div>
+          <div class="setting-name">판단만 보기</div>
+          <div class="setting-desc">키를 누르지 않고 누구를 비출지만 보여 줘요</div>
+        </div>
+        <input type="checkbox" class="switch" id="dryRun">
+      </label>
+      <label class="setting">
+        <div>
+          <div class="setting-name">발로란트 자동 실행</div>
+          <div class="setting-desc">시작할 때 게임이 꺼져 있으면 켜요</div>
+        </div>
+        <input type="checkbox" class="switch" id="autoLaunch">
+      </label>
+      <div class="setting-actions">
+        <button class="soft-btn" id="reviewBtn">녹화 영상으로 확인</button>
+        <button class="soft-btn" id="logsBtn">기록 폴더 열기</button>
+      </div>
+      <p id="reviewStatus" class="muted small"></p>
+    </details>
+
+  </main>
+</div>
+
+<!-- 키 등록 안내 -->
+<div class="modal" id="keyModal" hidden>
+  <div class="modal-box pop">
+    <h3>프리캠 키 누르기</h3>
+    <p>발로란트에서 프리캠을 켜는 키를 지금 누르세요.<br><span class="muted">Esc = 취소 · Backspace = 등록 해제</span></p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

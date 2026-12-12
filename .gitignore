@@ -1,0 +1,18 @@
+# 개발 환경 / 빌드 결과
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+
+# 개인 실행 기록·설정 (각자 PC에서 생김)
+logs/
+settings.json
+smoke_result.txt
+.webview/
+확인영상/
+
+# 큰 녹화·분석 파일 (리플레이 화면 포함)
+samples/
+captures/
